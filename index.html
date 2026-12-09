@@ -67,6 +67,12 @@ button[aria-pressed=true]{background:var(--mustard);color:var(--ink);border-colo
 .info{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .info div{border-top:3px solid var(--ink);padding-top:10px}
 footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
+[hidden]{display:none!important}
+.story{max-width:34em;border-left:4px dashed var(--moss);padding-left:20px}
+.story p{margin:0 0 .9em}
+.zoo{grid-template-columns:repeat(2,1fr)}
+svg.eyemode{cursor:crosshair;touch-action:none}
+.eye{cursor:grab}
 @media(max-width:780px){.hero,.steps,.zoo,.info{grid-template-columns:1fr}section{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -74,7 +80,7 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
 <body>
 <nav aria-label="主選單"><div class="wrap">
   <b>廢料的告白</b>
-  <a href="#play">試穿一幅</a><a href="#about">活動內容</a><a href="#zoo">動物檔案</a><a href="#quiz">小測驗</a><a href="#join">活動資訊</a>
+  <a href="#play">試穿一幅</a><a href="#story">活動小短文</a><a href="#about">活動內容</a><a href="#zoo">動物檔案</a><a href="#quiz">小測驗</a>
 </div></nav>
 
 <main>
@@ -84,14 +90,13 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
       <h1>廢料的告白</h1>
       <p class="sub">六福莊的第二生動物園</p>
       <p>被剪下、被留下、差點被丟掉的布料，也有話想說。親子一起把它們縫成動物，在一針一線之間，認識動物與牠們的家。</p>
-      <p>右邊的釘板可以先試試看：選一種布色，依序點擊釘子，拉出你的第一條線。</p>
+      <p>右邊的釘板可以先試試看：選一種布色，依序點擊釘子拉線，再貼上手工藝眼睛，讓動物活起來。</p>
     </div>
     <div class="stitch-box">
       <svg id="board" viewBox="0 0 300 300" role="img" aria-label="穿線畫互動釘板：依序點擊釘子即可拉線"></svg>
       <div class="tools" role="group" aria-label="選擇動物">
-        <button data-animal="cat" aria-pressed="true">石虎</button>
-        <button data-animal="bear" aria-pressed="false">黑熊</button>
-        <button data-animal="pangolin" aria-pressed="false">穿山甲</button>
+        <button data-animal="rhino" aria-pressed="true">白犀牛</button>
+        <button data-animal="zebra" aria-pressed="false">斑馬</button>
       </div>
       <div class="tools" role="group" aria-label="選擇布色">
         <span>布色</span>
@@ -99,6 +104,18 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
         <button class="sw" data-c="#E7A9B0" style="background:#E7A9B0" aria-label="舊粉" aria-pressed="false"></button>
         <button class="sw" data-c="#9FC37E" style="background:#9FC37E" aria-label="草綠" aria-pressed="false"></button>
         <button class="sw" data-c="#F2F2F2" style="background:#F2F2F2" aria-label="白布" aria-pressed="false"></button>
+      </div>
+      <div class="tools" role="group" aria-label="工具">
+        <button id="mThread" aria-pressed="true">拉線</button>
+        <button id="mEye" aria-pressed="false">貼眼睛</button>
+      </div>
+      <div class="tools" id="eyeTools" hidden role="group" aria-label="眼睛款式">
+        <span>眼睛</span>
+        <button data-eye="googly" aria-pressed="true">晃動大眼</button>
+        <button data-eye="button" aria-pressed="false">鈕扣眼</button>
+        <button data-eye="stitch" aria-pressed="false">縫線眼</button>
+        <button id="eyeBig" aria-pressed="false">放大</button>
+        <button id="undoEye">收回眼睛</button>
       </div>
       <div class="tools">
         <button id="auto">自動穿線</button>
@@ -110,6 +127,17 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
     </div>
   </header>
 </div>
+
+<section id="story" style="background:#fff"><div class="wrap">
+  <h2>活動小短文</h2>
+  <!-- ▼▼ 小短文：直接修改下面 <p> 裡的文字即可，想加段落就複製一個 <p> ▼▼ -->
+  <div class="story">
+    <p>每一塊布料，都有被剪下來的那一天。做衣服剩下的邊角、用舊的窗簾、放到褪色的襯衫，常常還沒被好好看過，就被丟進垃圾桶。</p>
+    <p>「廢料的告白」想讓這些布替自己說話。親子一起挑選布料，縫成一隻動物，在手作的過程中聊聊牠住在哪裡、吃什麼、遇到什麼困難。</p>
+    <p>六福莊的第二生動物園，就在這些布料與針線之間開張。完成的動物也許不完美，但每一隻都獨一無二。</p>
+  </div>
+  <!-- ▲▲ 小短文結束 ▲▲ -->
+</div></section>
 
 <section id="about"><div class="wrap">
   <h2>活動內容</h2>
@@ -125,12 +153,10 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
   <h2>第二生動物園的居民</h2>
   <p>點一下卡片，看看牠們的小故事。</p>
   <div class="zoo">
-    <button class="animal" aria-expanded="false"><strong>石虎</strong>臺灣唯一現存的野生貓科動物
-      <span class="more">石虎需要森林與農地交錯的環境。道路與開發切斷牠們的活動範圍，路殺是常見的威脅，所以減少破壞棲地很重要。</span></button>
-    <button class="animal" aria-expanded="false"><strong>臺灣黑熊</strong>胸前有一道白色 V 字
-      <span class="more">黑熊是臺灣體型最大的陸域哺乳動物，需要大面積、相連的森林。保護森林，也就是保護牠們的覓食與生活空間。</span></button>
-    <button class="animal" aria-expanded="false"><strong>穿山甲</strong>全身覆蓋鱗片，愛吃螞蟻
-      <span class="more">穿山甲遇到危險會捲成一球。牠們在夜間活動，靠挖洞與吃螞蟻、白蟻生活，棲地被破壞時就很難找到安身之處。</span></button>
+    <button class="animal" aria-expanded="false"><strong>白犀牛</strong>體型僅次於大象的陸地動物
+      <span class="more">白犀牛主要在草原上吃草。牠們的角曾因被當成珍貴物品而遭到大量盜獵，數量因此大減，其中北方白犀牛亞種已近乎絕跡。</span></button>
+    <button class="animal" aria-expanded="false"><strong>斑馬</strong>每一隻的條紋都不一樣
+      <span class="more">斑馬群居在草原，會隨著雨季與牧草的變化移動。草原被開墾、水源減少，都會讓牠們找食物和水變得更困難。</span></button>
   </div>
 </div></section>
 
@@ -141,15 +167,6 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
   </div>
 </div></section>
 
-<section id="join" style="padding-top:0"><div class="wrap">
-  <h2>活動資訊</h2>
-  <div class="info">
-    <div><b>日期</b><br>（請填入活動日期）</div>
-    <div><b>地點</b><br>六福莊（請補上詳細集合地點）</div>
-    <div><b>對象</b><br>親子共同參加（請補上年齡與組數限制）</div>
-    <div><b>報名方式</b><br>（請放入報名連結或聯絡方式）</div>
-  </div>
-</div></section>
 </main>
 
 <footer><div class="wrap">廢料的告白｜六福莊的第二生動物園</div></footer>
@@ -158,21 +175,19 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
 (function(){
   // 釘子位置：每種動物先定外輪廓，再自動在每段中間補一顆釘子
   var shapes={
-    cat:[[70,60],[110,105],[190,105],[230,60],[245,150],[230,215],[190,255],[150,270],[110,255],[70,215],[55,150]],
-    bear:[[70,70],[95,55],[115,80],[185,80],[205,55],[230,70],[235,105],[225,130],[240,175],[215,235],[150,265],[85,235],[60,175],[75,130],[65,105]],
-    pangolin:[[40,190],[70,140],[120,115],[180,120],[230,150],[265,185],[285,205],[250,225],[210,230],[180,250],[150,230],[100,235],[75,255],[50,230]]
+    rhino:[[35,140],[68,150],[100,120],[125,135],[190,125],[250,135],[272,170],[268,215],[262,258],[228,258],[222,220],[165,228],[150,258],[112,258],[108,220],[80,212],[48,200],[38,170]],
+    zebra:[[55,145],[110,125],[170,125],[190,95],[205,65],[222,85],[248,100],[278,125],[270,150],[238,150],[215,185],[212,255],[185,255],[180,210],[130,210],[122,255],[95,255],[92,200],[62,185],[50,170]]
   };
   var facts={
-    cat:"你正在縫石虎。牠們靠森林與農地的邊緣生活。",
-    bear:"你正在縫臺灣黑熊。牠們需要一大片相連的森林。",
-    pangolin:"你正在縫穿山甲。牠們晚上出來找螞蟻吃。"
+    rhino:"你正在縫白犀牛。牠們在草原上吃草，需要安全的家。",
+    zebra:"你正在縫斑馬。每一隻斑馬的條紋都不一樣，你的也是。"
   };
   var NS="http://www.w3.org/2000/svg",svg=document.getElementById("board");
-  var animal="cat",color="#E3A92F",pins=[],last=null,lines=[],timer=null;
+  var animal="rhino",color="#E3A92F",mode="thread",eyeType="googly",big=false,eyes=[],drag=null,suppress=false,pins=[],last=null,lines=[],timer=null;
   var count=document.getElementById("count"),msg=document.getElementById("msg");
   function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
   function build(){
-    stopAuto();svg.innerHTML="";lines=[];last=null;pins=[];
+    stopAuto();svg.innerHTML="";eyes=[];lines=[];last=null;pins=[];
     var base=shapes[animal],pts=[];
     base.forEach(function(p,i){var q=base[(i+1)%base.length];pts.push(p,[(p[0]+q[0])/2,(p[1]+q[1])/2])});
     svg.appendChild(el("g",{id:"threads"}));
@@ -182,6 +197,7 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
       c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();hit(i)}});
       svg.appendChild(c);pins.push({x:p[0],y:p[1],e:c});
     });
+    svg.appendChild(el("g",{id:"eyes"}));
     update();msg.textContent=facts[animal]+" 點一顆釘子開始。";
   }
   function draw(a,b,col){
@@ -190,6 +206,7 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
   }
   function mark(i){pins.forEach(function(p){p.e.classList.remove("on")});if(i!==null)pins[i].e.classList.add("on")}
   function hit(i){
+    if(mode==="eye")return;
     stopAuto();
     if(last!==null&&last!==i)draw(last,i,color);
     last=i;mark(i);update();
@@ -220,6 +237,64 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
       color=b.dataset.c;
     };
   });
+  // 貼眼睛
+  function pt(e){var m=svg.getScreenCTM().inverse(),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;p=p.matrixTransform(m);return p}
+  function addEye(x,y){
+    var r=big?15:10,g=el("g",{"class":"eye"}),o={g:g,x:x,y:y,r:r,type:eyeType,pupil:null};
+    if(eyeType==="googly"){
+      g.appendChild(el("circle",{r:r,fill:"#fff",stroke:"#222","stroke-width":1.5}));
+      o.pupil=el("circle",{r:r*0.48,cy:r*0.25,fill:"#111"});g.appendChild(o.pupil);
+    }else if(eyeType==="button"){
+      g.appendChild(el("circle",{r:r,fill:color,stroke:"#fff","stroke-opacity":.6,"stroke-width":2}));
+      g.appendChild(el("circle",{r:r*0.68,fill:"none",stroke:"#0004","stroke-width":1.2}));
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(d){g.appendChild(el("circle",{cx:d[0]*r*.26,cy:d[1]*r*.26,r:r*.13,fill:"#222"}))});
+    }else{
+      var k=r*0.8;
+      g.appendChild(el("line",{x1:-k,y1:-k,x2:k,y2:k,stroke:color,"stroke-width":3.2,"stroke-linecap":"round"}));
+      g.appendChild(el("line",{x1:-k,y1:k,x2:k,y2:-k,stroke:color,"stroke-width":3.2,"stroke-linecap":"round"}));
+    }
+    g.setAttribute("transform","translate("+x+" "+y+")");
+    g.addEventListener("dblclick",function(){g.remove();eyes=eyes.filter(function(q){return q!==o})});
+    document.getElementById("eyes").appendChild(g);eyes.push(o);o.g._o=o;
+  }
+  function setMode(m){
+    mode=m;
+    document.getElementById("mThread").setAttribute("aria-pressed",m==="thread");
+    document.getElementById("mEye").setAttribute("aria-pressed",m==="eye");
+    document.getElementById("eyeTools").hidden=m!=="eye";
+    svg.classList.toggle("eyemode",m==="eye");
+    msg.textContent=m==="eye"?"點釘板任何位置貼上眼睛。可以拖曳移動，雙擊拿掉。":facts[animal];
+  }
+  document.getElementById("mThread").onclick=function(){setMode("thread")};
+  document.getElementById("mEye").onclick=function(){setMode("eye")};
+  document.querySelectorAll("[data-eye]").forEach(function(b){
+    b.onclick=function(){document.querySelectorAll("[data-eye]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});eyeType=b.dataset.eye};
+  });
+  document.getElementById("eyeBig").onclick=function(){big=!big;this.setAttribute("aria-pressed",big)};
+  document.getElementById("undoEye").onclick=function(){var o=eyes.pop();if(o)o.g.remove()};
+  svg.addEventListener("click",function(e){
+    if(mode!=="eye"||suppress||e.target.closest(".eye"))return;
+    var p=pt(e);addEye(p.x,p.y);
+  });
+  svg.addEventListener("pointerdown",function(e){
+    var g=mode==="eye"&&e.target.closest(".eye");
+    if(g){drag={o:g._o,moved:false};e.preventDefault()}
+  });
+  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  svg.addEventListener("pointermove",function(e){
+    var p=pt(e);
+    if(drag){drag.moved=true;drag.o.x=p.x;drag.o.y=p.y;drag.o.g.setAttribute("transform","translate("+p.x+" "+p.y+")");return}
+    if(calm)return;
+    eyes.forEach(function(o){
+      if(!o.pupil)return;
+      var dx=p.x-o.x,dy=p.y-o.y,d=Math.sqrt(dx*dx+dy*dy)||1,m=Math.min(d,o.r*0.5);
+      o.pupil.setAttribute("cx",dx/d*m);o.pupil.setAttribute("cy",dy/d*m);
+    });
+  });
+  window.addEventListener("pointerup",function(){
+    if(drag&&drag.moved){suppress=true;setTimeout(function(){suppress=false},0)}
+    drag=null;
+  });
   build();
 
   // 動物卡片展開
@@ -230,8 +305,8 @@ footer{padding:30px 0 50px;border-top:2px dashed var(--line);font-size:.95rem}
   // 小測驗
   var qs=[
     {q:"一塊舊布料不要了，下面哪一種做法最能延長它的生命？",o:["丟進垃圾桶","剪成小塊，做成新的手作","放著不理它"],a:1,e:"重新利用，就能讓布料少一次變成垃圾的機會。"},
-    {q:"道路切過森林，對石虎來說可能發生什麼事？",o:["活動範圍被切斷，也有路殺的危險","牠們會變得更多","完全沒有影響"],a:0,e:"所以開車經過山區時放慢速度，是保護石虎的一小步。"},
-    {q:"想保護黑熊，最直接的方法是什麼？",o:["把森林保護好","把熊帶回家養","把森林都改成農地"],a:0,e:"森林是黑熊的家，家在，牠們才有地方生活。"}
+    {q:"白犀牛數量變少，最主要的原因之一是什麼？",o:["犀角被盜獵","草原下太多雨","牠們不想吃草了"],a:0,e:"不購買、不使用犀角製品，就是對犀牛最直接的保護。"},
+    {q:"斑馬需要大片草原，是為了什麼？",o:["找食物和水，也方便移動","蓋遊樂園","曬衣服"],a:0,e:"草原被開墾後，斑馬的食物與水源都會變少。"}
   ];
   var qi=0,score=0,box=document.getElementById("qbox");
   function renderQ(){
