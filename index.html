@@ -80,7 +80,7 @@ svg.eyemode{cursor:crosshair;touch-action:none}
 <body>
 <nav aria-label="主選單"><div class="wrap">
   <b>廢料的告白</b>
-  <a href="#play">試穿一幅</a><a href="#story">活動小短文</a><a href="#about">活動內容</a><a href="#zoo">動物檔案</a><a href="#quiz">小測驗</a>
+  <a href="#play">試穿一幅</a><a href="#story">活動介紹</a><a href="#about">活動步驟</a><a href="#zoo">動物檔案</a><a href="#quiz">永續測驗</a>
 </div></nav>
 
 <main>
@@ -198,7 +198,7 @@ svg.eyemode{cursor:crosshair;touch-action:none}
       svg.appendChild(c);pins.push({x:p[0],y:p[1],e:c});
     });
     svg.appendChild(el("g",{id:"eyes"}));
-    update();msg.textContent=facts[animal]+" 點一顆釘子開始。";
+    update();msg.textContent=facts[animal]+" ";
   }
   function draw(a,b,col){
     var l=el("line",{x1:pins[a].x,y1:pins[a].y,x2:pins[b].x,y2:pins[b].y,stroke:col,"stroke-width":2.2,"stroke-linecap":"round",opacity:.9});
