@@ -263,7 +263,7 @@ svg.eyemode{cursor:crosshair;touch-action:none}
     document.getElementById("mEye").setAttribute("aria-pressed",m==="eye");
     document.getElementById("eyeTools").hidden=m!=="eye";
     svg.classList.toggle("eyemode",m==="eye");
-    msg.textContent=m==="eye"?"點釘板任何位置貼上眼睛。可以拖曳移動，雙擊拿掉。":facts[animal];
+    msg.textContent=m==="eye"?"點釘板任何位置貼上眼睛。可以拖曳移動。":facts[animal];
   }
   document.getElementById("mThread").onclick=function(){setMode("thread")};
   document.getElementById("mEye").onclick=function(){setMode("eye")};
