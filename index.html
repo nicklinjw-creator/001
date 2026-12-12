@@ -176,7 +176,7 @@ svg.eyemode{cursor:crosshair;touch-action:none}
   // 釘子位置：每種動物先定外輪廓，再自動在每段中間補一顆釘子
   var shapes={
     rhino:[[35,140],[68,150],[100,120],[125,135],[190,125],[250,135],[272,170],[268,215],[262,258],[228,258],[222,220],[165,228],[150,258],[112,258],[108,220],[80,212],[48,200],[38,170]],
-    zebra:[[55,145],[110,125],[170,125],[190,95],[205,65],[222,85],[248,100],[278,125],[270,150],[238,150],[215,185],[212,255],[185,255],[180,210],[130,210],[122,255],[95,255],[92,200],[62,185],[50,170]]
+    zebra:[[44,180],[50,150],[62,128],[115,118],[170,118],[190,92],[205,62],[224,84],[250,100],[280,125],[272,152],[240,152],[218,185],[214,256],[186,256],[182,212],[132,212],[126,256],[98,256],[88,200],[78,168],[68,152],[64,182],[62,208],[66,224],[52,240],[38,224],[42,208]]
   };
   var facts={
     rhino:"你正在縫白犀牛。牠們在草原上吃草，需要安全的家。",
@@ -189,7 +189,7 @@ svg.eyemode{cursor:crosshair;touch-action:none}
   function build(){
     stopAuto();svg.innerHTML="";eyes=[];lines=[];last=null;pins=[];
     var base=shapes[animal],pts=[];
-    base.forEach(function(p,i){var q=base[(i+1)%base.length];pts.push(p,[(p[0]+q[0])/2,(p[1]+q[1])/2])});
+    base.forEach(function(p,i){var q=base[(i+1)%base.length];pts.push(p);if(Math.hypot(q[0]-p[0],q[1]-p[1])>=28)pts.push([(p[0]+q[0])/2,(p[1]+q[1])/2])});
     svg.appendChild(el("g",{id:"threads"}));
     pts.forEach(function(p,i){
       var c=el("circle",{cx:p[0],cy:p[1],r:5,"class":"pin",tabindex:0,role:"button","aria-label":"釘子 "+(i+1)});
@@ -217,10 +217,13 @@ svg.eyemode{cursor:crosshair;touch-action:none}
   }
   function stopAuto(){if(timer){clearInterval(timer);timer=null}}
   document.getElementById("auto").onclick=function(){
-    build();var n=pins.length,k=Math.floor(n/3),i=0;
+    stopAuto();
+    lines.forEach(function(l){l.remove()});lines=[];last=null;mark(null);update();
+    var n=pins.length,i=0;
     timer=setInterval(function(){
-      if(i>=n){stopAuto();return}
-      draw(i,(i+k)%n,color);i++;update();
+      if(i>=n){stopAuto();mark(null);return}
+      var next=(i+1)%n;
+      draw(i,next,color);mark(next);i++;update();
     },90);
   };
   document.getElementById("undo").onclick=function(){stopAuto();var l=lines.pop();if(l)l.remove();last=null;mark(null);update()};
